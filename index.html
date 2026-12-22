@@ -105,12 +105,14 @@
         <h2>Run your own iTube.</h2>
         <p>
           One container serves the app and its stateless relay. No database
-          required.
+          required. If the registry asks you to sign in, use the public archive
+          with Skopeo and Docker.
         </p>
         <div class="terminal">
           <div class="tools">
             <button aria-pressed="true" data-id="docker">Docker</button
             ><button aria-pressed="false" data-id="helm">Helm</button
+            ><button aria-pressed="false" data-id="archive">Archive</button
             ><button id="copy" aria-live="polite">Copy</button>
           </div>
           <pre id="docker">
@@ -120,12 +122,19 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/i-tube/itube:1.20.0</pre
 helm upgrade --install itube oci://ghcr.io/i-tube/charts/itube --version 1.20.0 --namespace itube --create-namespace --wait
 kubectl -n itube port-forward service/itube 8080:8080</pre
           >
+          <pre id="archive" hidden>
+release=https://github.com/i-tube/iTube/releases/download/v1.20.0
+curl -fsSLO "$release/itube-1.20.0.oci.tar" &amp;&amp;
+echo "941c5d233cd572df56886f1e6f6ddb622caae164092ac4e65150bddaa88dc135  itube-1.20.0.oci.tar" | sha256sum -c - &amp;&amp;
+skopeo copy oci-archive:itube-1.20.0.oci.tar:1.20.0 docker-daemon:itube:1.20.0 &amp;&amp;
+docker run --rm -p 127.0.0.1:8080:8080 itube:1.20.0</pre
+          >
         </div>
         <p>
           Open <code>localhost:8080</code> on your computer. For iPhone, set up
           HTTPS and choose Share → Add to Home Screen in Safari. Only sign in on
-          a server you trust.
-          Playback works best in Safari. Other browsers may be unable to load some direct video streams.
+          a server you trust. Playback works best in Safari. Other browsers may
+          be unable to load some direct video streams.
         </p>
         <div class="links">
           <a href="https://github.com/i-tube/iTube/blob/main/docs/install.md"

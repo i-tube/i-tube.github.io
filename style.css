@@ -375,3 +375,9 @@ body:has(dialog[open]) {
     padding-left: 4px;
   }
 }
+@media (max-width: 420px) {
+  .tools button {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+}
