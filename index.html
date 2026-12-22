@@ -1,58 +1,151 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iTube · A self-hosted YouTube client</title>
-<meta name="description" content="Tour iTube for iPhone and the web. Browse as a guest, search transcripts and watch Shorts. Host your own copy with Docker or Helm.">
-<meta name="theme-color" content="#0b0b0e">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
-</head>
-<body>
-<header>
-  <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">iTube</a>
-  <nav aria-label="Main"><a href="#tour">Screenshots</a><a href="https://github.com/i-tube/iTube/blob/main/docs/guide.md">Docs</a>
-  <a class="outline" href="https://github.com/i-tube/iTube">GitHub ↗</a></nav>
-</header>
-<main>
-<section class="hero">
-  <div class="intro">
-    <a class="version" href="https://github.com/i-tube/iTube/releases/tag/v1.20.0"><i></i> v1.20.0 &nbsp; / &nbsp; Guest mode is here ↗</a>
-    <h1>YouTube on<br><em>your terms.</em></h1>
-    <p>A self-hosted YouTube client for iPhone and the web. Browse as a guest or sign in for your own feed and subscriptions.</p>
-    <div class="links"><a class="primary" href="#install">Get started <span>↓</span></a><a href="#tour">See the app →</a></div>
-  </div>
-  <div class="art" aria-hidden="true">
-    <img class="phone back" src="screens/shorts.jpg" alt="">
-    <img class="phone front" src="screens/home.jpg" alt="" fetchpriority="high">
-  </div>
-</section>
-<section id="tour">
-  <small>Inside iTube</small>
-  <h2>From the feed to the details.</h2>
-  <p>Tap a screenshot to explore the interface. These are real app screens with a demo library.</p>
-  <div class="gallery">
-    <a href="screens/home.jpg"><img src="screens/home.jpg" alt="Home feed with video cards and filters"><h3>Home</h3>Filter by watched status or pick up a video in progress.</a>
-    <a href="screens/watch.jpg"><img loading="lazy" src="screens/watch.jpg" alt="Video player with controls and related videos"><h3>Player</h3>Watch with native HLS on Safari and skip sponsors with SponsorBlock.</a>
-    <a href="screens/shorts.jpg"><img src="screens/shorts.jpg" alt="Portrait Short of the northern lights"><h3>Shorts</h3>Swipe through vertical videos and jump back to your feed.</a>
-    <a href="screens/transcript.jpg"><img loading="lazy" src="screens/transcript.jpg" alt="Searchable transcript with timestamps below the player"><h3>Transcripts</h3>Search the available transcript and tap a line to jump to that moment.</a>
-  </div>
-</section>
-<section id="install">
-  <small>Self-hosting</small><h2>Run your own iTube.</h2>
-  <p>One container serves the app and its stateless relay. No database required.</p>
-  <div class="terminal">
-    <div class="tools"><button aria-pressed="true" data-id="docker">Docker</button><button aria-pressed="false" data-id="helm">Helm</button><button id="copy" aria-live="polite">Copy</button></div>
-    <pre id="docker">docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/i-tube/itube:1.20.0</pre>
-    <pre id="helm" hidden>helm upgrade --install itube oci://ghcr.io/i-tube/charts/itube --version 1.20.0 --namespace itube --create-namespace --wait
-kubectl -n itube port-forward service/itube 8080:8080</pre>
-  </div>
-  <p>Open <code>localhost:8080</code> on your computer. For iPhone, set up HTTPS and choose Share → Add to Home Screen in Safari. Only sign in on a server you trust.</p>
-  <div class="links"><a href="https://github.com/i-tube/iTube/blob/main/docs/install.md">Installation guide ↗</a><a href="https://github.com/i-tube/iTube/releases/latest">Release files ↗</a><a href="https://github.com/i-tube/iTube/blob/main/docs/operations.md">Privacy ↗</a></div>
-</section>
-</main>
-<footer><span>iTube is an independent project unaffiliated with YouTube or Google.</span><a href="https://unsplash.com/">Demo photography via Unsplash</a></footer>
-<dialog aria-label="Enlarged screenshot"><button aria-label="Close screenshot" autofocus>×</button><img alt=""></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iTube · A self-hosted YouTube client</title>
+    <meta
+      name="description"
+      content="Tour iTube for iPhone and the web. Browse as a guest, search transcripts and watch Shorts. Host your own copy with Docker or Helm."
+    />
+    <meta name="theme-color" content="#0b0b0e" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img src="icon.png" alt="" width="34" height="34" />iTube</a
+      >
+      <nav aria-label="Main">
+        <a href="#tour">Screenshots</a
+        ><a href="https://github.com/i-tube/iTube/blob/main/docs/guide.md"
+          >Docs</a
+        >
+        <a class="outline" href="https://github.com/i-tube/iTube">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <a
+            class="version"
+            href="https://github.com/i-tube/iTube/releases/tag/v1.20.0"
+            ><i></i> v1.20.0 &nbsp; / &nbsp; Guest mode is here ↗</a
+          >
+          <h1>YouTube on<br /><em>your terms.</em></h1>
+          <p>
+            A self-hosted YouTube client for iPhone and the web. Browse as a
+            guest or sign in for your own feed and subscriptions.
+          </p>
+          <div class="links">
+            <a class="primary" href="#install">Get started <span>↓</span></a
+            ><a href="#tour">See the app →</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <img class="phone back" src="screens/shorts.jpg" alt="" />
+          <img
+            class="phone front"
+            src="screens/home.jpg"
+            alt=""
+            fetchpriority="high"
+          />
+        </div>
+      </section>
+      <section id="tour">
+        <small>Inside iTube</small>
+        <h2>From the feed to the details.</h2>
+        <p>
+          Tap a screenshot to explore the interface. These are real app screens
+          with a demo library.
+        </p>
+        <div class="gallery">
+          <a href="screens/home.jpg"
+            ><img
+              src="screens/home.jpg"
+              alt="Home feed with video cards and filters"
+            />
+            <h3>Home</h3>
+            Filter by watched status or pick up a video in progress.</a
+          >
+          <a href="screens/watch.jpg"
+            ><img
+              loading="lazy"
+              src="screens/watch.jpg"
+              alt="Video player with controls and related videos"
+            />
+            <h3>Player</h3>
+            Watch with native HLS on Safari and skip sponsors with
+            SponsorBlock.</a
+          >
+          <a href="screens/shorts.jpg"
+            ><img
+              src="screens/shorts.jpg"
+              alt="Portrait Short of the northern lights"
+            />
+            <h3>Shorts</h3>
+            Swipe through vertical videos and jump back to your feed.</a
+          >
+          <a href="screens/transcript.jpg"
+            ><img
+              loading="lazy"
+              src="screens/transcript.jpg"
+              alt="Searchable transcript with timestamps below the player"
+            />
+            <h3>Transcripts</h3>
+            Search the available transcript and tap a line to jump to that
+            moment.</a
+          >
+        </div>
+      </section>
+      <section id="install">
+        <small>Self-hosting</small>
+        <h2>Run your own iTube.</h2>
+        <p>
+          One container serves the app and its stateless relay. No database
+          required.
+        </p>
+        <div class="terminal">
+          <div class="tools">
+            <button aria-pressed="true" data-id="docker">Docker</button
+            ><button aria-pressed="false" data-id="helm">Helm</button
+            ><button id="copy" aria-live="polite">Copy</button>
+          </div>
+          <pre id="docker">
+docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/i-tube/itube:1.20.0</pre
+          >
+          <pre id="helm" hidden>
+helm upgrade --install itube oci://ghcr.io/i-tube/charts/itube --version 1.20.0 --namespace itube --create-namespace --wait
+kubectl -n itube port-forward service/itube 8080:8080</pre
+          >
+        </div>
+        <p>
+          Open <code>localhost:8080</code> on your computer. For iPhone, set up
+          HTTPS and choose Share → Add to Home Screen in Safari. Only sign in on
+          a server you trust.
+        </p>
+        <div class="links">
+          <a href="https://github.com/i-tube/iTube/blob/main/docs/install.md"
+            >Installation guide ↗</a
+          ><a href="https://github.com/i-tube/iTube/releases/latest"
+            >Release files ↗</a
+          ><a
+            href="https://github.com/i-tube/iTube/blob/main/docs/operations.md"
+            >Privacy ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >iTube is an independent project unaffiliated with YouTube or
+        Google.</span
+      ><a href="https://unsplash.com/">Demo photography via Unsplash</a>
+    </footer>
+    <dialog aria-label="Enlarged screenshot">
+      <button aria-label="Close screenshot" autofocus>×</button><img alt="" />
+    </dialog>
+  </body>
+</html>
