@@ -31,8 +31,8 @@
         <div class="intro">
           <a
             class="version"
-            href="https://github.com/i-tube/iTube/releases/tag/v1.24.1"
-            ><i></i> v1.24.1 &nbsp; / &nbsp; Steadier navigation and mini-player ↗</a
+            href="https://github.com/i-tube/iTube/releases/tag/v1.24.2"
+            ><i></i> v1.24.2 &nbsp; / &nbsp; Redesigned settings ↗</a
           >
           <h1>YouTube on<br /><em>your terms.</em></h1>
           <p>
@@ -116,18 +116,18 @@
             ><button id="copy" aria-live="polite">Copy</button>
           </div>
           <pre id="docker">
-docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/i-tube/itube:1.24.1</pre
+docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/i-tube/itube:1.24.2</pre
           >
           <pre id="helm" hidden>
-helm upgrade --install itube oci://ghcr.io/i-tube/charts/itube --version 1.24.1 --namespace itube --create-namespace --wait
+helm upgrade --install itube oci://ghcr.io/i-tube/charts/itube --version 1.24.2 --namespace itube --create-namespace --wait
 kubectl -n itube port-forward service/itube 8080:8080</pre
           >
           <pre id="archive" hidden>
-release=https://github.com/i-tube/iTube/releases/download/v1.24.1
-curl -fsSLO "$release/itube-1.24.1.oci.tar" &amp;&amp;
-echo "dc337a0e5b09c804e948aab9d776235e2f3f35977b0b22914a8e44d82e65bafd  itube-1.24.1.oci.tar" | sha256sum -c - &amp;&amp;
-skopeo copy oci-archive:itube-1.24.1.oci.tar:1.24.1 docker-daemon:itube:1.24.1 &amp;&amp;
-docker run --rm -p 127.0.0.1:8080:8080 itube:1.24.1</pre
+release=https://github.com/i-tube/iTube/releases/download/v1.24.2
+curl -fsSLO "$release/itube-1.24.2.oci.tar" &amp;&amp;
+echo "029e87b8c34d2ed5bc70c3caf40508db434653c19823e11ac1c9f5d0d5a36ffb  itube-1.24.2.oci.tar" | sha256sum -c - &amp;&amp;
+skopeo copy oci-archive:itube-1.24.2.oci.tar:1.24.2 docker-daemon:itube:1.24.2 &amp;&amp;
+docker run --rm -p 127.0.0.1:8080:8080 itube:1.24.2</pre
           >
         </div>
         <p>
